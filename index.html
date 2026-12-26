@@ -1052,7 +1052,7 @@ function setFontScale(v) {
   const _sl=document.getElementById('fs-slider'); if(_sl) _sl.value=_fs;
   const _sv=document.getElementById('fs-val'); if(_sv) _sv.textContent=Math.round(_fs*100)+'%';
   // Persist across sessions
-  try { localStorage.setItem('donow_fs', _fs); } catch(e) {}
+  try { localStorage.setItem('donow9b_fs', _fs); } catch(e) {}
   showFsIndicator();
 }
 
@@ -2045,7 +2045,9 @@ function saveEditor() {
 // ═══════════════════════════════════════════════════════════════
 //  LOCALSTORAGE AUTOSAVE
 // ═══════════════════════════════════════════════════════════════
-const LS_KEY = 'donow_mathe9_v1';
+const LS_KEY = 'donow9b_v1';
+// Früher teilten sich donow9 und donow9b diesen Speicher. Er wird einmalig kopiert, nie verändert.
+const LEGACY_KEY = 'donow_mathe9_v1';
 
 // ── Speicher: IndexedDB (viel Platz), localStorage nur als Ersatz ──
 const IDB_NAME = 'donow_store';
@@ -2076,12 +2078,28 @@ const idbGet = k => idbReq('readonly', st => st.get(k));
 const idbSet = (k, v) => idbReq('readwrite', st => st.put(v, k));
 const idbDel = k => idbReq('readwrite', st => st.delete(k));
 
+// ── Stundenplan: nur Abweichungen vom mitgelieferten Plan werden gespeichert ──
+let _basePlan = null;
+function initPlan() {
+  if (_basePlan) return;
+  _basePlan = JSON.parse(JSON.stringify(DATA.RP));
+  if (DATA.PLAN) applyPlan(DATA.PLAN);   // aus einer exportierten HTML-Datei
+}
+function changedPlan() {
+  const out = {};
+  for (const k in DATA.RP) if (JSON.stringify(DATA.RP[k]) !== JSON.stringify(_basePlan[k])) out[k] = DATA.RP[k];
+  return out;
+}
+function applyPlan(plan) {
+  DATA.RP = Object.assign(JSON.parse(JSON.stringify(_basePlan)), plan);
+}
+
 function _storageFail() {
   if (!window._lsWarn) { window._lsWarn = 1; showToast('Speichern fehlgeschlagen (Speicher voll?) – bitte „Daten sichern“ nutzen', 6000); }
 }
 function _doSave() {
   _saveTimer = null;
-  const payload = { SOL: DATA.SOL, IMG: DATA.IMG, POOL: DATA.POOL, ts: Date.now() };
+  const payload = { SOL: DATA.SOL, IMG: DATA.IMG, POOL: DATA.POOL, RP: changedPlan(), ts: Date.now() };
   if (!_useLS) { idbSet(LS_KEY, payload).then(() => { window._lsWarn = 0; }).catch(_storageFail); return; }
   try { localStorage.setItem(LS_KEY, JSON.stringify(payload)); } catch (e) { _storageFail(); }
 }
@@ -2095,16 +2113,36 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', () => { if (_saveTimer) { clearTimeout(_saveTimer); _doSave(); } });
 
+// Einmalige Übernahme aus dem früher gemeinsamen Speicher
+async function copyLegacy() {
+  const mark = LS_KEY + '_copied';
+  try { if (localStorage.getItem(mark)) return null; } catch (e) { return null; }
+  const fromLS = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  let old = null, clip = null;
+  try {
+    if (!_useLS) { old = await idbGet(LEGACY_KEY); clip = await idbGet(LEGACY_KEY + '_clip'); }
+    old = old || fromLS(LEGACY_KEY);
+    clip = clip || fromLS(LEGACY_KEY + '_clip');
+    const put = (k, v) => _useLS ? localStorage.setItem(k, JSON.stringify(v)) : idbSet(k, v);
+    if (clip) await put(LS_KEY + '_clip', clip);
+    if (old) await put(LS_KEY, old);
+    if (old || !_useLS) localStorage.setItem(mark, '1');
+  } catch (e) { _storageFail(); }
+  return old;
+}
+
 async function loadFromStorage() {
   let payload = null, fromLS = false;
   try { payload = await idbGet(LS_KEY); } catch (e) { _useLS = true; }
   if (!payload) {
     try { const raw = localStorage.getItem(LS_KEY); if (raw) { payload = JSON.parse(raw); fromLS = true; } } catch (e) {}
   }
+  if (!payload) payload = await copyLegacy();
   if (payload) {
     if (payload.SOL) Object.assign(DATA.SOL, payload.SOL);
     if (payload.IMG) Object.assign(DATA.IMG, payload.IMG);
     if (payload.POOL && payload.POOL.topics) DATA.POOL = payload.POOL;
+    if (payload.RP) applyPlan(payload.RP);
   }
   _storeReady = true;
   // Umzug aus dem alten, kleinen Speicher
@@ -2169,7 +2207,7 @@ function showToast(msg, dur=3000) {
 //  EXPORT (download updated HTML)
 // ═══════════════════════════════════════════════════════════════
 function exportData() {
-  const payload = {app:'donow_mathe9', version:1, ts:Date.now(), SOL:DATA.SOL, IMG:DATA.IMG, POOL:DATA.POOL};
+  const payload = {app:'donow9b', version:1, ts:Date.now(), SOL:DATA.SOL, IMG:DATA.IMG, POOL:DATA.POOL, RP:changedPlan()};
   const text = JSON.stringify(payload);
   const name = 'donow_daten_' + new Date().toISOString().slice(0,10) + '.json';
   const file = new File([text], name, {type:'application/json'});
@@ -2188,10 +2226,11 @@ function importData(file) {
   r.onload = () => {
     try {
       const d = JSON.parse(r.result);
-      if (d.app !== 'donow_mathe9' || !d.SOL) throw new Error('Format');
+      if (!['donow9b', 'donow_mathe9'].includes(d.app) || !d.SOL) throw new Error('Format');
       if (!confirm('Gesicherte Daten laden? Gleiche Aufgaben werden mit dem gesicherten Stand überschrieben, alles andere bleibt erhalten.')) return;
       Object.assign(DATA.SOL, d.SOL);
       if (d.IMG) Object.assign(DATA.IMG, d.IMG);
+      if (d.RP) applyPlan(d.RP);
       if (d.POOL && d.POOL.topics) { mergePool(d.POOL.topics); Object.assign(DATA.POOL.used, d.POOL.used || {}); }
       autoSave(); render();
       showToast('Daten geladen');
@@ -2211,12 +2250,12 @@ function exportHTML() {
   // Replace placeholder empty objects
   html = html.replace('const DATA = {\n  Q: {},\n  RP: {},\n  LABEL: {},\n  SOL: {},\n  IMG: {}\n};',
     'const DATA = {\n  Q: {},\n  RP: {},\n  LABEL: {},\n  SOL: {},\n  IMG: {}\n};\n' +
-    solJS + '\n' + imgJS + '\nDATA.POOL = ' + JSON.stringify(DATA.POOL) + ';');
+    solJS + '\n' + imgJS + '\nDATA.POOL = ' + JSON.stringify(DATA.POOL) + ';\nDATA.PLAN = ' + JSON.stringify(changedPlan()) + ';');
 
   const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'donow_mathe9.html';
+  a.download = 'donow9b.html';
   a.click();
   URL.revokeObjectURL(a.href);
 }
@@ -2344,9 +2383,10 @@ function populateWeeks() {
 document.addEventListener('DOMContentLoaded', () => {
   populateWeeks();
   updateTimer();
+  initPlan();
   loadFromStorage().then(() => render());
   // Restore font scale
-  try { const fs=parseFloat(localStorage.getItem('donow_fs')); if(fs) setFontScale(fs); } catch(e){}
+  try { const fs=parseFloat(localStorage.getItem('donow9b_fs') || localStorage.getItem('donow_fs')); if(fs) setFontScale(fs); } catch(e){}
   render();
 
   document.getElementById('sel-week').addEventListener('change', e => {
@@ -2452,11 +2492,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-fit').addEventListener('click', () => {
     const on = !document.body.classList.contains('fit');
     document.body.classList.toggle('fit', on);
-    try { localStorage.setItem('donow_fit', on ? '1' : '0'); } catch(e) {}
+    try { localStorage.setItem('donow9b_fit', on ? '1' : '0'); } catch(e) {}
     fitGrid();
   });
   window.addEventListener('resize', fitGrid);
-  let _fit0 = true; try { _fit0 = localStorage.getItem('donow_fit') !== '0'; } catch(e) {}
+  let _fit0 = true; try { _fit0 = (localStorage.getItem('donow9b_fit') || localStorage.getItem('donow_fit')) !== '0'; } catch(e) {}
   document.body.classList.toggle('fit', _fit0);
   document.getElementById('btn-data-out').addEventListener('click', exportData);
   document.getElementById('btn-data-in').addEventListener('click', () => document.getElementById('data-file').click());
