@@ -46,6 +46,62 @@ body{font-family:'Source Serif 4',serif;background:var(--bg);color:var(--text);m
 .menu-fs{display:flex;flex-direction:column;gap:6px;font-family:'Syne',sans-serif;font-size:.8rem;
   color:var(--text);padding:4px 2px 8px;border-bottom:1px solid var(--border);margin-bottom:2px}
 .menu-fs input{width:100%;accent-color:var(--accent)}
+
+/* ── AUFGABENPOOL ── */
+.menu-store{font-size:.75rem;color:var(--muted);line-height:1.5;padding:0 2px 8px;border-bottom:1px solid var(--border);margin-bottom:2px}
+.pool-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:520;
+  align-items:center;justify-content:center;padding:16px}
+.pool-ov.open{display:flex}
+#ppick-ov{z-index:530}#pitem-ov{z-index:540}
+.pool-box{background:var(--surf);border:1.5px solid var(--border);border-radius:var(--r);
+  width:min(1100px,100%);max-height:92vh;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.pool-box h3{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:var(--accent)}
+#pitem-ov .pool-box{width:min(720px,100%)}
+#ppick-ov .pool-box{width:min(480px,100%)}
+.pool-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pool-cols{display:grid;grid-template-columns:230px 1fr;gap:16px;min-height:50vh}
+.pool-left{display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--border);padding-right:14px}
+.pool-right{min-width:0;display:flex;flex-direction:column;gap:10px}
+.pool-topic,.ppick-item{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;
+  background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:9px 11px;color:var(--text);
+  font-family:'Syne',sans-serif;font-size:.82rem;cursor:pointer}
+.pool-topic:hover,.ppick-item:hover{border-color:var(--accent)}
+.pool-topic.sel,.ppick-item.cur{border-color:var(--accent);color:var(--accent)}
+.pool-topic small,.ppick-item small{color:var(--muted);font-size:.72rem;white-space:nowrap}
+.ppick-item em{color:var(--muted);font-style:normal;font-size:.72rem;margin-left:6px}
+.ppick-list{display:flex;flex-direction:column;gap:6px}
+.ppick-foot{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.pool-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pool-head h4{font-family:'Syne',sans-serif;font-size:1rem;color:var(--text)}
+.pool-acts{display:flex;gap:6px;flex-wrap:wrap}
+.pbtn{background:var(--surf2);border:1px solid var(--border);color:var(--text);border-radius:8px;
+  padding:6px 12px;font-family:'Syne',sans-serif;font-size:.78rem;cursor:pointer}
+.pbtn:hover{border-color:var(--accent);color:var(--accent)}
+.pbtn-acc{background:var(--accent);color:#000;border-color:var(--accent);font-weight:700}
+.pbtn-acc:hover{color:#000;opacity:.85}
+.pbtn-del:hover{border-color:#e5484d;color:#e5484d}
+.pool-note{color:var(--muted);font-size:.82rem;line-height:1.5}
+.pool-items{display:flex;flex-direction:column;gap:8px}
+.pool-item{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;background:var(--surf2);
+  border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.pool-item.used .pi-body{opacity:.55}
+.pi-num{font-family:'Syne',sans-serif;font-weight:700;color:var(--accent)}
+.pi-body{cursor:pointer;font-size:.95rem;line-height:1.5;min-width:0}
+.pi-body img{display:block;margin-top:6px;max-width:100%;border-radius:4px}
+.pi-s{margin-top:6px;color:var(--muted);font-size:.85rem}
+.pi-side{display:flex;flex-direction:column;gap:5px;min-width:130px}
+.pi-side select{background:var(--surf);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px;font-size:.75rem}
+.pi-badge{font-family:'Syne',sans-serif;font-size:.68rem;color:var(--muted);text-align:center}
+.pool-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:10px}
+.pi-imgrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.pi-scale{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);font-family:'Syne',sans-serif}
+.card-set-row{flex-wrap:wrap}
+@media (max-width:760px){
+  .pool-cols{grid-template-columns:1fr}
+  .pool-left{border-right:0;border-bottom:1px solid var(--border);padding:0 0 10px}
+  .pool-item{grid-template-columns:22px 1fr}
+  .pi-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+}
 /* ── TOP BAR ── */
 #bar{position:sticky;top:0;z-index:100;background:var(--surf);border-bottom:1px solid var(--border);
   padding:8px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -195,7 +251,7 @@ button.btn.act-off{border-color:var(--accent2);color:var(--accent2)}
     background:#fff!important;color:#000!important;overflow:visible!important}
   html,body{min-height:0!important;max-height:none!important}
   body{min-height:0!important;height:246mm!important;max-height:246mm!important;overflow:hidden!important;break-after:avoid!important;page-break-after:avoid!important}
-  #toast,#shift-overlay,#editor-overlay{display:none!important}
+  #toast,#shift-overlay,#editor-overlay,.pool-ov{display:none!important}
   .card-traffic,#hint,#tbar-wrap,#toast{display:none!important;position:static!important}
   .card{animation:none!important;opacity:1!important;transform:none!important}
   #bar,#hint,#tbar-wrap,#editor-overlay{display:none!important}
@@ -342,11 +398,13 @@ button.btn.act-off{border-color:var(--accent2);color:var(--accent2)}
       <label class="menu-fs">Aufgabenschrift <span id="fs-val">100%</span>
         <input type="range" id="fs-slider" min="0.6" max="2" step="0.05" value="1">
       </label>
+      <div class="menu-store" id="store-info">Speicher wird geprüft…</div>
       <button class="btn" id="btn-start">▶ Start</button>
       <button class="btn" id="btn-reset">↺ Timer zurücksetzen</button>
       <button class="btn" id="btn-print-sol">⎙ Mit Lösungen</button>
       <button class="btn" id="btn-fit" title="Alle Aufgaben und den Aktivator ohne Scrollen anzeigen; Bilder passen sich automatisch an">⤢ Alles sichtbar</button>
-      <button class="btn" id="btn-save">💾 Speichern</button>
+      <button class="btn" id="btn-pool">📚 Aufgabenpool</button>
+    <button class="btn" id="btn-save">💾 Speichern</button>
       <button class="btn" id="btn-data-out" title="Alle deine Aufgaben-Änderungen als kleine Datei sichern (unabhängig von der App-Version)">⬇ Daten sichern</button>
       <button class="btn" id="btn-data-in" title="Gesicherte Daten wieder laden">⬆ Daten laden</button>
   <input type="file" id="data-file" accept=".json,application/json" style="display:none">
@@ -371,6 +429,28 @@ button.btn.act-off{border-color:var(--accent2);color:var(--accent2)}
 <div id="tbar-wrap"><div id="tbar"></div></div>
 
 <!-- EDITOR OVERLAY -->
+<!-- AUFGABENPOOL -->
+<div id="pool-ov" class="pool-ov"><div class="pool-box"></div></div>
+<input type="file" id="pool-file" accept=".json,application/json" style="display:none">
+<div id="ppick-ov" class="pool-ov"><div class="pool-box"></div></div>
+<div id="pitem-ov" class="pool-ov"><div class="pool-box">
+  <h3 id="pi-title">Aufgabe</h3>
+  <div class="ed-row"><label>AUFGABE (LaTeX: $…$)</label><textarea id="pi-q" rows="4" placeholder="Aufgabentext…"></textarea></div>
+  <div class="ed-row"><label>VORSCHAU</label><div class="ed-preview" id="pi-prev"></div></div>
+  <div class="ed-row"><label>LÖSUNG</label><textarea id="pi-s" rows="3" placeholder="Musterlösung…"></textarea></div>
+  <div class="ed-row"><label>BILD</label>
+    <div class="ed-img-area" id="pi-drop">Bild hierher ziehen, antippen zum Auswählen oder mit ⌘V / Strg+V einfügen
+      <img id="pi-img" class="ed-img-preview" style="display:none" alt=""></div>
+    <input type="file" id="pi-file" accept="image/*" style="display:none">
+    <div class="pi-imgrow">
+      <button class="pbtn" id="pi-paste" type="button">📋 Aus Zwischenablage einfügen</button>
+      <button class="pbtn pbtn-del" id="pi-rmimg" type="button">Bild entfernen</button>
+      <label class="pi-scale" id="pi-scale-wrap">Größe <input type="range" id="pi-scale" min="10" max="100" step="5" value="100"> <span id="pi-scale-v">100%</span></label>
+    </div>
+  </div>
+  <div class="ed-btns"><button class="pbtn" data-close type="button">Abbrechen</button><button class="pbtn pbtn-acc" id="pi-save" type="button">Speichern</button></div>
+</div></div>
+
 <div id="editor-overlay">
   <div id="editor-box">
     <h3 id="ed-title">Aufgabe bearbeiten</h3>
@@ -1146,7 +1226,8 @@ function copyCard(ci) {
   if (lbl === '—') lbl = '';
   CLIP = { from: `Woche ${w}, Std. ${l}, Aufgabe ${ci + 1}`, sets, lbl };
   let saved = true;
-  try { localStorage.setItem(LS_KEY + '_clip', JSON.stringify(CLIP)); } catch(e) { saved = false; }
+  if (!_useLS) idbSet(LS_KEY + '_clip', CLIP).catch(() => {});
+  else { try { localStorage.setItem(LS_KEY + '_clip', JSON.stringify(CLIP)); } catch(e) { saved = false; } }
   showToast(`Aufgabe kopiert (${CLIP.from}) – jetzt in einer anderen Stunde „Einfügen“ wählen` + (saved ? '' : ' (nur bis zum Neuladen)'), 4500);
 }
 function pasteCard(ci) {
@@ -1161,10 +1242,417 @@ function pasteCard(ci) {
     if (CLIP.lbl) DATA.SOL[k + ',lbl'] = CLIP.lbl; else delete DATA.SOL[k + ',lbl'];
     if (c.img) DATA.IMG[k] = JSON.parse(JSON.stringify(c.img)); else delete DATA.IMG[k];
   }
+  delete DATA.SOL[`${w},${l},${ci},pool`];
   ST.openSols.delete(ci);
   autoSave(); renderCards();
   showToast(`Aufgabe eingefügt (aus ${CLIP.from})`, 3500);
 }
+
+// ── AUFGABENPOOL ──────────────────────────────────────────────
+if (!DATA.POOL) DATA.POOL = { topics: [], used: {} };
+const pid = i => document.getElementById(i);
+const _uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const escH = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function poolTopic(id) { return DATA.POOL.topics.find(t => t.id === id); }
+function poolUsed(id) { if (!DATA.POOL.used[id]) DATA.POOL.used[id] = []; return DATA.POOL.used[id]; }
+function poolOpenCount(t) { const u = poolUsed(t.id); return t.items.filter(i => !u.includes(i.id)).length; }
+function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// Zieht zwei verschiedene Aufgaben, zufällig ohne Wiederholung (neuer Durchlauf, wenn der Pool aufgebraucht ist)
+function poolDraw(t) {
+  if (t.items.length < 2) return null;
+  let used = poolUsed(t.id).filter(id => t.items.some(i => i.id === id));
+  let picks = shuffleArr(t.items.filter(i => !used.includes(i.id))).slice(0, 2);
+  if (picks.length < 2) {
+    used = [];
+    picks = picks.concat(shuffleArr(t.items.filter(i => !picks.includes(i))).slice(0, 2 - picks.length));
+  }
+  used.push(...picks.map(i => i.id));
+  DATA.POOL.used[t.id] = used;
+  return picks;
+}
+function newTopic(name) {
+  const t = { id: _uid('t'), name, items: [] };
+  DATA.POOL.topics.push(t);
+  autoSave();
+  return t;
+}
+function cardHasContent(w, l, ci) {
+  return [2, 3].some(s => effQ(w, l, s, ci).trim() || DATA.SOL[`${w},${l},${s},${ci},s`] || DATA.IMG[`${w},${l},${s},${ci}`]);
+}
+function fillFromPool(ci, tid) {
+  const t = poolTopic(tid), w = ST.week, l = ST.lesson;
+  if (!t) return;
+  if (t.items.length < 2) { showToast(`„${t.name}“ braucht mindestens 2 Aufgaben, damit Set 1 und Set 2 gefüllt werden können`, 4500); return; }
+  const tagK = `${w},${l},${ci},pool`;
+  if (!DATA.SOL[tagK] && cardHasContent(w, l, ci) &&
+      !confirm('Die vorhandene Aufgabe (Set 1 und Set 2) durch Aufgaben aus dem Pool ersetzen?')) return;
+  const picks = poolDraw(t);
+  [2, 3].forEach((s, n) => {
+    const k = `${w},${l},${s},${ci}`, it = picks[n];
+    DATA.SOL[k + ',q'] = it.q || '';
+    if (it.s) DATA.SOL[k + ',s'] = it.s; else delete DATA.SOL[k + ',s'];
+    DATA.SOL[k + ',lbl'] = t.name;
+    if (it.img) DATA.IMG[k] = JSON.parse(JSON.stringify(it.img)); else delete DATA.IMG[k];
+  });
+  DATA.SOL[tagK] = tid;
+  ST.openSols.delete(ci);
+  ST.cardSets[ci] = 2;
+  autoSave(); renderCards();
+  showToast(`Aus „${t.name}“ gezogen – noch ${poolOpenCount(t)} von ${t.items.length} nicht gezogen`, 3500);
+}
+function addCardToPool(ci, tid) {
+  const t = poolTopic(tid), w = ST.week, l = ST.lesson;
+  if (!t) return;
+  let n = 0;
+  for (const s of [2, 3]) {
+    const k = `${w},${l},${s},${ci}`, q = effQ(w, l, s, ci), img = DATA.IMG[k];
+    if (!q.trim() && !img) continue;
+    t.items.push({ id: _uid('i'), q, s: DATA.SOL[k + ',s'] || '', img: img ? JSON.parse(JSON.stringify(img)) : null });
+    n++;
+  }
+  autoSave();
+  showToast(n ? `${n} Aufgabe${n > 1 ? 'n' : ''} in „${t.name}“ übernommen` : 'Diese Karte ist leer – nichts übernommen', 3500);
+}
+function openPicker(ci) {
+  const ov = pid('ppick-ov'), box = ov.querySelector('.pool-box');
+  const cur = DATA.SOL[`${ST.week},${ST.lesson},${ci},pool`];
+  const topics = [...DATA.POOL.topics].sort((a, b) => (b.id === cur) - (a.id === cur));
+  let h = `<h3>Aufgabe ${ci + 1} aus dem Pool füllen</h3>`;
+  h += topics.length
+    ? '<p class="pool-note">Set 1 und Set 2 werden mit zwei verschiedenen, noch nicht gezogenen Aufgaben gefüllt.</p>'
+    : '<p class="pool-note">Noch kein Thema angelegt. Öffne im Menü „☰ Mehr“ den „📚 Aufgabenpool“, um Themen und Aufgaben anzulegen.</p>';
+  h += '<div class="ppick-list">' + topics.map(t => `<button class="ppick-item${t.id === cur ? ' cur' : ''}" data-t="${t.id}">
+      <span>${escH(t.name)}${t.id === cur ? ' <em>neu ziehen</em>' : ''}</span>
+      <small>${poolOpenCount(t)} von ${t.items.length} offen</small></button>`).join('') + '</div>';
+  h += `<div class="ppick-foot"><button class="pbtn" id="ppick-add">➕ Diese Aufgabe in den Pool legen…</button>
+        <button class="pbtn" data-close>Abbrechen</button></div>`;
+  box.innerHTML = h;
+  ov.classList.add('open');
+  box.querySelectorAll('.ppick-item').forEach(b => b.onclick = () => { ov.classList.remove('open'); fillFromPool(ci, b.dataset.t); });
+  pid('ppick-add').onclick = () => openAddPicker(ci);
+}
+function openAddPicker(ci) {
+  const ov = pid('ppick-ov'), box = ov.querySelector('.pool-box');
+  let h = `<h3>Aufgabe ${ci + 1} in den Pool legen</h3>
+    <p class="pool-note">Set 1 und Set 2 dieser Karte werden als zwei einzelne Aufgaben ins gewählte Thema übernommen.</p>
+    <div class="ppick-list">` + DATA.POOL.topics.map(t => `<button class="ppick-item" data-t="${t.id}">
+      <span>${escH(t.name)}</span><small>${t.items.length} Aufgaben</small></button>`).join('') + `</div>
+    <div class="ppick-foot"><button class="pbtn pbtn-acc" id="ppick-new">+ Neues Thema</button>
+    <button class="pbtn" data-close>Abbrechen</button></div>`;
+  box.innerHTML = h;
+  ov.classList.add('open');
+  box.querySelectorAll('.ppick-item').forEach(b => b.onclick = () => { ov.classList.remove('open'); addCardToPool(ci, b.dataset.t); });
+  pid('ppick-new').onclick = () => {
+    let sug = (getLessonData().cards[ci].srcLabel || '').replace(/^—$/, '');
+    const n = prompt('Name des neuen Themas:', sug);
+    if (n && n.trim()) { const t = newTopic(n.trim()); ov.classList.remove('open'); addCardToPool(ci, t.id); }
+  };
+}
+
+// ── Rot/Gelb → Thema in einer späteren Stunde wiederholen ──
+function slotLabel(w, l, ci) {
+  const o = DATA.SOL[`${w},${l},2,${ci},lbl`];
+  if (o !== undefined) return o;
+  const rp = DATA.RP[rpKey(w, l)], ref = rp && rp[ci];
+  return ref ? getTopicLabel(ref) : '';
+}
+function cardTopic(w, l, ci) {
+  const t = poolTopic(DATA.SOL[`${w},${l},${ci},pool`]);
+  if (t) return t;
+  const lbl = (slotLabel(w, l, ci) || '').trim().toLowerCase();
+  return lbl ? DATA.POOL.topics.find(x => x.name.trim().toLowerCase() === lbl) || null : null;
+}
+// Füllt Set 1 und Set 2 eines beliebigen Slots aus einem Thema (ohne Rückfrage)
+function fillSlotFromTopic(w, l, ci, t) {
+  const picks = poolDraw(t);
+  if (!picks) return false;
+  [2, 3].forEach((s, n) => {
+    const k = `${w},${l},${s},${ci}`, it = picks[n];
+    DATA.SOL[k + ',q'] = it.q || '';
+    if (it.s) DATA.SOL[k + ',s'] = it.s; else delete DATA.SOL[k + ',s'];
+    DATA.SOL[k + ',lbl'] = t.name;
+    if (it.img) DATA.IMG[k] = JSON.parse(JSON.stringify(it.img)); else delete DATA.IMG[k];
+  });
+  DATA.SOL[`${w},${l},${ci},pool`] = t.id;
+  delete DATA.SOL[`${w},${l},${ci},tl`];
+  return true;
+}
+function openRepeatDialog(ci) {
+  const ov = pid('ppick-ov'), box = ov.querySelector('.pool-box');
+  const w = ST.week, l = ST.lesson;
+  const close = () => ov.classList.remove('open');
+  if (!DATA.POOL.topics.length) {
+    showToast('Zum automatischen Wiederholen zuerst im „📚 Aufgabenpool“ ein Thema anlegen', 4500);
+    return;
+  }
+  const t = cardTopic(w, l, ci);
+  if (!t) {
+    // Thema der Karte ist (noch) kein Pool-Thema → auswählen lassen
+    box.innerHTML = `<h3>Aufgabe ${ci + 1} wiederholen</h3>
+      <p class="pool-note">Aus welchem Thema soll die Wiederholungsaufgabe kommen?</p>
+      <div class="ppick-list">` + DATA.POOL.topics.map(x => `<button class="ppick-item" data-t="${x.id}">
+        <span>${escH(x.name)}</span><small>${poolOpenCount(x)} von ${x.items.length} offen</small></button>`).join('') + `</div>
+      <div class="ppick-foot"><span></span><button class="pbtn" data-close>Nicht einplanen</button></div>`;
+    ov.classList.add('open');
+    box.querySelectorAll('.ppick-item').forEach(b => b.onclick = () => repeatStep2(ci, poolTopic(b.dataset.t)));
+    return;
+  }
+  repeatStep2(ci, t);
+}
+function repeatStep2(ci, t) {
+  const ov = pid('ppick-ov'), box = ov.querySelector('.pool-box');
+  const base = wlToIdx(ST.week, ST.lesson);
+  const opts = [1, 2, 3].map(n => ({ n, idx: base + n })).filter(o => o.idx <= MAX_SLOT);
+  box.innerHTML = `<h3>„${escH(t.name)}“ wiederholen</h3>
+    <p class="pool-note">Wann soll das Thema wieder drankommen? Es wird automatisch eine noch nicht gezogene Aufgabe aus dem Pool eingefügt.${t.items.length < 2 ? '<br><strong>Achtung:</strong> Das Thema hat weniger als 2 Aufgaben.' : ''}</p>
+    <div class="ppick-list">` + opts.map(o => { const p = idxToWL(o.idx);
+      return `<button class="ppick-item" data-n="${o.n}"><span>+${o.n} Stunde${o.n > 1 ? 'n' : ''}</span><small>Woche ${p.w}, Std. ${p.l}</small></button>`; }).join('') + `</div>
+    <div class="ppick-foot"><span></span><button class="pbtn" data-close>Nicht einplanen</button></div>`;
+  ov.classList.add('open');
+  box.querySelectorAll('.ppick-item').forEach(b => b.onclick = () => repeatStep3(t, idxToWL(base + parseInt(b.dataset.n))));
+}
+function repeatStep3(t, p) {
+  const ov = pid('ppick-ov'), box = ov.querySelector('.pool-box');
+  if (t.items.length < 2) { ov.classList.remove('open'); showToast(`„${t.name}“ braucht mindestens 2 Aufgaben im Pool`, 4000); return; }
+  const done = k => {
+    fillSlotFromTopic(p.w, p.l, k, t);
+    autoSave(); ov.classList.remove('open');
+    showToast(`„${t.name}“ eingeplant: Woche ${p.w}, Std. ${p.l}, Aufgabe ${k + 1}`, 4500);
+  };
+  const free = [0, 1, 2, 3].find(k => !cardHasContent(p.w, p.l, k));
+  if (free !== undefined) { done(free); return; }
+  // Alle vier Plätze belegt → Platz wählen
+  box.innerHTML = `<h3>Woche ${p.w}, Std. ${p.l} ist schon voll</h3>
+    <p class="pool-note">Welche Aufgabe soll durch „${escH(t.name)}“ ersetzt werden?</p>
+    <div class="ppick-list">` + [0, 1, 2, 3].map(k => {
+      const lbl = slotLabel(p.w, p.l, k), q = effQ(p.w, p.l, 2, k).replace(/\$[^$]*\$/g, '…').replace(/\*\*/g, '');
+      return `<button class="ppick-item" data-k="${k}"><span>Aufgabe ${k + 1}${lbl ? ': ' + escH(lbl) : ''}</span><small>${escH(q.slice(0, 34))}${q.length > 34 ? '…' : ''}</small></button>`;
+    }).join('') + `</div>
+    <div class="ppick-foot"><span></span><button class="pbtn" data-close>Abbrechen</button></div>`;
+  box.querySelectorAll('.ppick-item').forEach(b => b.onclick = () => done(parseInt(b.dataset.k)));
+}
+
+// Pool-Ansicht
+let _poolSel = null;
+function renderPool() {
+  const box = document.querySelector('#pool-ov .pool-box'), P = DATA.POOL;
+  if (!poolTopic(_poolSel)) _poolSel = P.topics[0] ? P.topics[0].id : null;
+  const t = poolTopic(_poolSel);
+  const left = P.topics.map(x => `<button class="pool-topic${x.id === _poolSel ? ' sel' : ''}" data-t="${x.id}">
+      <span>${escH(x.name)}</span><small>${x.items.length}</small></button>`).join('')
+    || '<p class="pool-note">Noch keine Themen.</p>';
+  let right;
+  if (!t) {
+    right = '<p class="pool-note">Lege links mit „+ Thema“ dein erstes Thema an, zum Beispiel „Volumen Zylinder“. Danach fügst du mit „+ Aufgabe“ beliebig viele Aufgaben hinzu.</p>';
+  } else {
+    const used = poolUsed(t.id), open = poolOpenCount(t);
+    right = `<div class="pool-head"><h4>${escH(t.name)}</h4><div class="pool-acts">
+        <button class="pbtn pbtn-acc" data-a="add">+ Aufgabe</button>
+        <button class="pbtn" data-a="ren">Umbenennen</button>
+        <button class="pbtn" data-a="reset" title="Alle Aufgaben wieder als nicht gezogen markieren">↺ Durchlauf zurücksetzen</button>
+        <button class="pbtn pbtn-del" data-a="del">Thema löschen</button></div></div>
+      <p class="pool-note">${t.items.length} Aufgaben, davon ${open} noch nicht gezogen.${t.items.length < 2 ? ' Mindestens 2 Aufgaben nötig, damit Set 1 und Set 2 gefüllt werden können.' : ''}</p>
+      <div class="pool-items">` + t.items.map((it, n) => {
+        const u = used.includes(it.id);
+        return `<div class="pool-item${u ? ' used' : ''}" data-i="${it.id}">
+          <div class="pi-num">${n + 1}</div>
+          <div class="pi-body" data-e="edit">${it.q && it.q.trim() ? processText(it.q) : '<em>(ohne Text)</em>'}
+            ${it.img ? `<img src="${it.img.src}" style="width:${Math.min(it.img.scale || 100, 50)}%" alt="">` : ''}
+            ${it.s ? `<div class="pi-s">Lösung: ${processText(it.s)}</div>` : ''}</div>
+          <div class="pi-side">${u ? '<span class="pi-badge">schon gezogen</span>' : ''}
+            <button class="pbtn" data-e="edit">Bearbeiten</button>
+            <select data-e="move" ${P.topics.length < 2 ? 'disabled' : ''}><option value="">Verschieben nach…</option>${P.topics.filter(x => x.id !== t.id).map(x => `<option value="${x.id}">${escH(x.name)}</option>`).join('')}</select>
+            <button class="pbtn pbtn-del" data-e="del">Löschen</button></div></div>`;
+      }).join('') + '</div>';
+  }
+  box.innerHTML = `<div class="pool-top"><h3>📚 Aufgabenpool</h3><button class="pbtn" data-close>Schließen</button></div>
+    <div class="pool-cols"><div class="pool-left"><button class="pbtn pbtn-acc" data-a="newt">+ Thema</button>${left}</div>
+    <div class="pool-right">${right}</div></div>
+    <div class="pool-foot"><button class="pbtn" data-a="exp">⬇ Pool exportieren</button>
+      <button class="pbtn" data-a="imp">⬆ Pool importieren</button>
+      <span class="pool-note">Zum Austausch zwischen den App-Versionen. Der Pool ist auch in „Daten sichern“ enthalten.</span></div>`;
+  renderMath(box);
+}
+function mergePool(topics) {
+  let nt = 0, ni = 0;
+  for (const src of topics || []) {
+    let dst = DATA.POOL.topics.find(t => t.name.trim().toLowerCase() === String(src.name).trim().toLowerCase());
+    if (!dst) {
+      dst = { id: poolTopic(src.id) ? _uid('t') : src.id, name: src.name, items: [] };
+      DATA.POOL.topics.push(dst); nt++;
+    }
+    for (const it of src.items || []) {
+      if (dst.items.some(x => x.id === it.id)) continue;
+      dst.items.push(JSON.parse(JSON.stringify(it))); ni++;
+    }
+  }
+  return [nt, ni];
+}
+function saveJSONFile(name, obj) {
+  const file = new File([JSON.stringify(obj)], name, { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] }) && 'ontouchend' in document) {
+    navigator.share({ files: [file], title: name }).catch(() => {});
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function poolClick(e) {
+  const P = DATA.POOL, t = poolTopic(_poolSel);
+  const tb = e.target.closest('.pool-topic');
+  if (tb) { _poolSel = tb.dataset.t; renderPool(); return; }
+  const a = e.target.closest('[data-a]');
+  if (a) {
+    switch (a.dataset.a) {
+      case 'newt': { const n = prompt('Name des neuen Themas (z. B. „Volumen Zylinder“):'); if (n && n.trim()) { _poolSel = newTopic(n.trim()).id; renderPool(); } break; }
+      case 'add': openItemEditor(t.id, null); break;
+      case 'ren': { const n = prompt('Neuer Name des Themas:', t.name); if (n && n.trim()) { t.name = n.trim(); autoSave(); renderPool(); } break; }
+      case 'reset': P.used[t.id] = []; autoSave(); renderPool(); showToast(`„${t.name}“: alle Aufgaben wieder verfügbar`); break;
+      case 'del':
+        if (confirm(`Thema „${t.name}“ mit ${t.items.length} Aufgaben löschen? Bereits in Stunden eingefügte Aufgaben bleiben erhalten.`)) {
+          P.topics = P.topics.filter(x => x !== t); delete P.used[t.id]; _poolSel = null; autoSave(); renderPool();
+        }
+        break;
+      case 'exp': saveJSONFile('aufgabenpool_' + new Date().toISOString().slice(0, 10) + '.json', { app: 'donow_pool', version: 1, topics: P.topics }); break;
+      case 'imp': pid('pool-file').click(); break;
+    }
+    return;
+  }
+  const row = e.target.closest('.pool-item');
+  const act = e.target.closest('[data-e]');
+  if (row && act && t) {
+    const it = t.items.find(i => i.id === row.dataset.i);
+    if (act.dataset.e === 'edit') openItemEditor(t.id, it.id);
+    if (act.dataset.e === 'del' && confirm('Diese Aufgabe aus dem Pool löschen?')) {
+      t.items = t.items.filter(i => i !== it); autoSave(); renderPool();
+    }
+  }
+}
+
+// Editor für eine Pool-Aufgabe
+let _piCtx = null;
+function piPrev() { const p = pid('pi-prev'); p.innerHTML = processText(pid('pi-q').value); renderMath(p); }
+function piShowImg() {
+  const im = pid('pi-img'), img = _piCtx.img;
+  pid('pi-rmimg').style.display = img ? '' : 'none';
+  pid('pi-scale-wrap').style.display = img ? '' : 'none';
+  if (img) {
+    im.src = img.src; im.style.display = 'block'; im.style.width = (img.scale || 100) + '%';
+    pid('pi-scale').value = img.scale || 100; pid('pi-scale-v').textContent = (img.scale || 100) + '%';
+  } else { im.removeAttribute('src'); im.style.display = 'none'; }
+}
+function piSetImg(src) { _piCtx.img = { src, scale: _piCtx.img ? _piCtx.img.scale : 100 }; piShowImg(); }
+function readImgFile(blob, cb) {
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const M = 1200, w = im.naturalWidth, h = im.naturalHeight;
+      if (Math.max(w, h) <= M && blob.size < 150000) { cb(r.result); return; }
+      const f = Math.min(1, M / Math.max(w, h)), c = document.createElement('canvas');
+      c.width = Math.round(w * f); c.height = Math.round(h * f);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(im, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', 0.85));
+    };
+    im.onerror = () => cb(r.result);
+    im.src = r.result;
+  };
+  r.readAsDataURL(blob);
+}
+function openItemEditor(tid, iid) {
+  const t = poolTopic(tid), it = iid ? t.items.find(i => i.id === iid) : null;
+  _piCtx = { tid, iid, img: it && it.img ? { ...it.img } : null };
+  pid('pi-title').textContent = (it ? 'Aufgabe bearbeiten' : 'Neue Aufgabe') + ' · ' + t.name;
+  pid('pi-q').value = it ? it.q : '';
+  pid('pi-s').value = it ? (it.s || '') : '';
+  piShowImg(); piPrev();
+  pid('pitem-ov').classList.add('open');
+  setTimeout(() => pid('pi-q').focus(), 60);
+}
+function piSave() {
+  const t = poolTopic(_piCtx.tid), q = pid('pi-q').value, s = pid('pi-s').value;
+  if (!q.trim() && !_piCtx.img) { showToast('Die Aufgabe ist leer'); return; }
+  const data = { q, s, img: _piCtx.img };
+  if (_piCtx.iid) Object.assign(t.items.find(i => i.id === _piCtx.iid), data);
+  else t.items.push({ id: _uid('i'), ...data });
+  autoSave();
+  pid('pitem-ov').classList.remove('open');
+  renderPool();
+  showToast(_piCtx.iid ? 'Aufgabe gespeichert' : `Aufgabe zu „${t.name}“ hinzugefügt`);
+}
+function setupPool() {
+  pid('btn-pool').addEventListener('click', () => { renderPool(); pid('pool-ov').classList.add('open'); });
+  document.querySelectorAll('.pool-ov').forEach(ov => ov.addEventListener('click', e => {
+    if (e.target === ov || e.target.closest('[data-close]')) ov.classList.remove('open');
+  }));
+  pid('pool-ov').addEventListener('click', poolClick);
+  pid('pool-ov').addEventListener('change', e => {
+    const sel = e.target.closest('select[data-e="move"]');
+    if (!sel || !sel.value) return;
+    const t = poolTopic(_poolSel), dst = poolTopic(sel.value), row = sel.closest('.pool-item');
+    const it = t.items.find(i => i.id === row.dataset.i);
+    t.items = t.items.filter(i => i !== it); dst.items.push(it);
+    autoSave(); renderPool(); showToast(`Aufgabe nach „${dst.name}“ verschoben`);
+  });
+  pid('pool-file').addEventListener('change', e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(r.result);
+        const topics = d.app === 'donow_pool' ? d.topics : (d.POOL && d.POOL.topics);
+        if (!Array.isArray(topics)) throw new Error('Format');
+        const [nt, ni] = mergePool(topics);
+        autoSave(); renderPool();
+        showToast(`Importiert: ${ni} Aufgaben, ${nt} neue Themen`, 4000);
+      } catch (err) { showToast('Diese Datei ist kein gültiger Aufgabenpool', 4000); }
+    };
+    r.readAsText(f);
+  });
+  pid('pi-q').addEventListener('input', piPrev);
+  const drop = pid('pi-drop');
+  drop.addEventListener('click', () => pid('pi-file').click());
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+  drop.addEventListener('drop', e => {
+    e.preventDefault(); drop.classList.remove('drag');
+    const f = [...e.dataTransfer.files].find(x => x.type.startsWith('image/'));
+    if (f) readImgFile(f, piSetImg);
+  });
+  pid('pi-file').addEventListener('change', e => { if (e.target.files[0]) readImgFile(e.target.files[0], piSetImg); e.target.value = ''; });
+  pid('pi-paste').addEventListener('click', async () => {
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.read) throw new Error('nosupport');
+      for (const it of await navigator.clipboard.read()) {
+        const ty = it.types.find(x => x.startsWith('image/'));
+        if (ty) { readImgFile(await it.getType(ty), piSetImg); return; }
+      }
+      showToast('Kein Bild in der Zwischenablage gefunden');
+    } catch (err) { showToast('Einfügen nicht möglich: Bild kopieren (lange drücken → Kopieren) und erneut tippen', 5000); }
+  });
+  pid('pi-rmimg').addEventListener('click', () => { _piCtx.img = null; piShowImg(); });
+  pid('pi-scale').addEventListener('input', e => { if (_piCtx.img) { _piCtx.img.scale = parseInt(e.target.value); piShowImg(); } });
+  pid('pi-save').addEventListener('click', piSave);
+  document.addEventListener('paste', e => {
+    if (!pid('pitem-ov').classList.contains('open')) return;
+    for (const it of (e.clipboardData ? e.clipboardData.items : [])) {
+      if (it.type && it.type.startsWith('image/')) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        readImgFile(it.getAsFile(), piSetImg); return;
+      }
+    }
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    for (const id of ['pitem-ov', 'ppick-ov', 'pool-ov']) {
+      if (pid(id).classList.contains('open')) { pid(id).classList.remove('open'); return; }
+    }
+  });
+}
+
 function fitGrid() {
   const g = document.getElementById('grid');
   if (!g) return;
@@ -1223,12 +1711,7 @@ function renderCards() {
       <div class="card-set-row">
         <button class="card-set-btn s1${isS1 ? ' active' : ''}" data-ci="${i}" data-s="2">Set 1</button>
         <button class="card-set-btn s2${!isS1 ? ' active' : ''}" data-ci="${i}" data-s="3">Set 2</button>
-        <button class="card-set-btn${altShown ? ' active' : ''}" data-ci="${i}" data-alt="1"
-          style="margin-left:4px;${altShown ? 'border-color:var(--muted);color:var(--text)' : ''}">
-          ${altShown ? '▲ Alt ausblenden' : '▼ Alt anzeigen'}
-        </button>
-        <button class="card-set-btn card-cp-btn" data-ci="${i}" data-cp="copy" style="margin-left:auto" title="Komplette Aufgabe (Set 1 + Set 2, Bilder, Thema, Lösung) kopieren">⧉ Kopieren</button>
-        <button class="card-set-btn card-cp-btn" data-ci="${i}" data-cp="paste" title="Kopierte Aufgabe hier einfügen (überschreibt diese Karte)">⎘ Einfügen</button>
+        <button class="card-set-btn card-pool-btn" data-ci="${i}" style="margin-left:auto" title="Set 1 und Set 2 aus einem Themenpool füllen">🎲 Pool</button>
       </div>
     </div>`;
   });
@@ -1266,10 +1749,15 @@ function renderCards() {
       card.classList.remove('st-r','st-y','st-g');
       if (v) card.classList.add('st-'+v);
       card.querySelectorAll('.tl-btn').forEach(b => b.classList.toggle('on', b.dataset.c === v));
+      if (v === 'r' || v === 'y') openRepeatDialog(parseInt(btn.dataset.ci));
     });
     btn.addEventListener('dblclick', e => e.stopPropagation());
   });
 
+  grid.querySelectorAll('.card-pool-btn').forEach(btn => {
+    btn.addEventListener('click', e => { e.stopPropagation(); openPicker(parseInt(btn.dataset.ci)); });
+    btn.addEventListener('dblclick', e => e.stopPropagation());
+  });
   grid.querySelectorAll('.card-cp-btn').forEach(btn => {
     btn.addEventListener('click', e => {
       e.stopPropagation();
@@ -1559,34 +2047,105 @@ function saveEditor() {
 // ═══════════════════════════════════════════════════════════════
 const LS_KEY = 'donow_mathe9_v1';
 
-function autoSave() {
-  try {
-    const payload = {
-      SOL: DATA.SOL,
-      IMG: DATA.IMG,
-      ts: Date.now()
-    };
-    localStorage.setItem(LS_KEY, JSON.stringify(payload));
-  } catch(e) { /* storage full or unavailable */ }
+// ── Speicher: IndexedDB (viel Platz), localStorage nur als Ersatz ──
+const IDB_NAME = 'donow_store';
+let _idbP = null, _storeReady = false, _useLS = false, _saveTimer = null;
+function idb() {
+  if (_idbP) return _idbP;
+  _idbP = new Promise((res, rej) => {
+    if (!window.indexedDB) { rej(new Error('no idb')); return; }
+    const r = indexedDB.open(IDB_NAME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+    r.onblocked = () => rej(new Error('blocked'));
+  });
+  return _idbP;
 }
+function idbReq(mode, fn) {
+  return idb().then(db => new Promise((res, rej) => {
+    const tx = db.transaction('kv', mode), st = tx.objectStore('kv'), rq = fn(st);
+    let val;
+    rq.onsuccess = () => { val = rq.result; };
+    tx.oncomplete = () => res(val);
+    tx.onerror = () => rej(tx.error);
+    tx.onabort = () => rej(tx.error);
+  }));
+}
+const idbGet = k => idbReq('readonly', st => st.get(k));
+const idbSet = (k, v) => idbReq('readwrite', st => st.put(v, k));
+const idbDel = k => idbReq('readwrite', st => st.delete(k));
 
-function loadFromStorage() {
-  try {
-    const raw = localStorage.getItem(LS_KEY);
-    if (!raw) return false;
-    const payload = JSON.parse(raw);
+function _storageFail() {
+  if (!window._lsWarn) { window._lsWarn = 1; showToast('Speichern fehlgeschlagen (Speicher voll?) – bitte „Daten sichern“ nutzen', 6000); }
+}
+function _doSave() {
+  _saveTimer = null;
+  const payload = { SOL: DATA.SOL, IMG: DATA.IMG, POOL: DATA.POOL, ts: Date.now() };
+  if (!_useLS) { idbSet(LS_KEY, payload).then(() => { window._lsWarn = 0; }).catch(_storageFail); return; }
+  try { localStorage.setItem(LS_KEY, JSON.stringify(payload)); } catch (e) { _storageFail(); }
+}
+function autoSave() {
+  if (!_storeReady) return;            // nie mit Standarddaten überschreiben, bevor geladen wurde
+  clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(_doSave, 150);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && _saveTimer) { clearTimeout(_saveTimer); _doSave(); }
+});
+window.addEventListener('pagehide', () => { if (_saveTimer) { clearTimeout(_saveTimer); _doSave(); } });
+
+async function loadFromStorage() {
+  let payload = null, fromLS = false;
+  try { payload = await idbGet(LS_KEY); } catch (e) { _useLS = true; }
+  if (!payload) {
+    try { const raw = localStorage.getItem(LS_KEY); if (raw) { payload = JSON.parse(raw); fromLS = true; } } catch (e) {}
+  }
+  if (payload) {
     if (payload.SOL) Object.assign(DATA.SOL, payload.SOL);
     if (payload.IMG) Object.assign(DATA.IMG, payload.IMG);
-    // Show restore notice
+    if (payload.POOL && payload.POOL.topics) DATA.POOL = payload.POOL;
+  }
+  _storeReady = true;
+  // Umzug aus dem alten, kleinen Speicher
+  if (fromLS && !_useLS) {
+    try { await idbSet(LS_KEY, payload); localStorage.removeItem(LS_KEY); } catch (e) { _useLS = true; }
+  }
+  try {
+    let c = _useLS ? null : await idbGet(LS_KEY + '_clip');
+    const raw = localStorage.getItem(LS_KEY + '_clip');
+    if (!c && raw) { c = JSON.parse(raw); if (!_useLS) { await idbSet(LS_KEY + '_clip', c); localStorage.removeItem(LS_KEY + '_clip'); } }
+    if (c) CLIP = c;
+  } catch (e) {}
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
+  if (payload) {
     const ts = payload.ts ? new Date(payload.ts).toLocaleString('de-DE') : '?';
     showToast(`Gespeicherter Stand wiederhergestellt (${ts})`);
-    return true;
-  } catch(e) { return false; }
+  }
+  return !!payload;
 }
 
 function clearStorage() {
-  localStorage.removeItem(LS_KEY);
+  try { localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_KEY + '_clip'); } catch (e) {}
+  if (!_useLS) { idbDel(LS_KEY).catch(() => {}); idbDel(LS_KEY + '_clip').catch(() => {}); }
   showToast('Lokaler Speicher geleert');
+}
+
+function fmtMB(b) { return (b / 1048576).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' MB'; }
+async function updateStorageInfo() {
+  const el = document.getElementById('store-info');
+  if (!el) return;
+  const own = new Blob([JSON.stringify({ SOL: DATA.SOL, IMG: DATA.IMG, POOL: DATA.POOL })]).size;
+  const nImg = Object.keys(DATA.IMG).length + DATA.POOL.topics.reduce((n, t) => n + t.items.filter(i => i.img).length, 0);
+  let line2 = '';
+  if (_useLS) line2 = `Einfacher Speicher: ca. 5 MB insgesamt (${Math.min(100, Math.round(own / 5242880 * 100))} % belegt)`;
+  else {
+    try {
+      const e = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
+      line2 = e && e.quota ? `Noch frei: ca. ${fmtMB(Math.max(0, e.quota - (e.usage || 0)))}` : 'Großer Speicher (IndexedDB) aktiv';
+    } catch (err) { line2 = 'Großer Speicher (IndexedDB) aktiv'; }
+  }
+  el.innerHTML = `Deine Daten: ${fmtMB(own)} · ${nImg} Bilder<br>${line2}`;
 }
 
 function showToast(msg, dur=3000) {
@@ -1610,7 +2169,7 @@ function showToast(msg, dur=3000) {
 //  EXPORT (download updated HTML)
 // ═══════════════════════════════════════════════════════════════
 function exportData() {
-  const payload = {app:'donow_mathe9', version:1, ts:Date.now(), SOL:DATA.SOL, IMG:DATA.IMG};
+  const payload = {app:'donow_mathe9', version:1, ts:Date.now(), SOL:DATA.SOL, IMG:DATA.IMG, POOL:DATA.POOL};
   const text = JSON.stringify(payload);
   const name = 'donow_daten_' + new Date().toISOString().slice(0,10) + '.json';
   const file = new File([text], name, {type:'application/json'});
@@ -1633,6 +2192,7 @@ function importData(file) {
       if (!confirm('Gesicherte Daten laden? Gleiche Aufgaben werden mit dem gesicherten Stand überschrieben, alles andere bleibt erhalten.')) return;
       Object.assign(DATA.SOL, d.SOL);
       if (d.IMG) Object.assign(DATA.IMG, d.IMG);
+      if (d.POOL && d.POOL.topics) { mergePool(d.POOL.topics); Object.assign(DATA.POOL.used, d.POOL.used || {}); }
       autoSave(); render();
       showToast('Daten geladen');
     } catch (e) { showToast('Diese Datei ist keine gültige Daten-Sicherung', 4000); }
@@ -1651,7 +2211,7 @@ function exportHTML() {
   // Replace placeholder empty objects
   html = html.replace('const DATA = {\n  Q: {},\n  RP: {},\n  LABEL: {},\n  SOL: {},\n  IMG: {}\n};',
     'const DATA = {\n  Q: {},\n  RP: {},\n  LABEL: {},\n  SOL: {},\n  IMG: {}\n};\n' +
-    solJS + '\n' + imgJS);
+    solJS + '\n' + imgJS + '\nDATA.POOL = ' + JSON.stringify(DATA.POOL) + ';');
 
   const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
   const a = document.createElement('a');
@@ -1725,8 +2285,10 @@ function shiftLesson(fromW, fromL) {
       : [null, null, null, null];
 
     for (const ci of [0,1,2,3]) {
-      const sv = DATA.SOL[`${src.w},${src.l},${ci},tl`];
-      if (sv !== undefined) DATA.SOL[`${dst.w},${dst.l},${ci},tl`] = sv; else delete DATA.SOL[`${dst.w},${dst.l},${ci},tl`];
+      for (const sfx of ['tl', 'pool']) {
+        const sv = DATA.SOL[`${src.w},${src.l},${ci},${sfx}`];
+        if (sv !== undefined) DATA.SOL[`${dst.w},${dst.l},${ci},${sfx}`] = sv; else delete DATA.SOL[`${dst.w},${dst.l},${ci},${sfx}`];
+      }
     }
     // Copy SOL/IMG overrides for both sets (2 and 3)
     for (const s of [2, 3]) {
@@ -1749,7 +2311,7 @@ function shiftLesson(fromW, fromL) {
   const cleared = idxToWL(fromIdx);
   const clearedKey = rpKey(cleared.w, cleared.l);
   DATA.RP[clearedKey] = [null, null, null, null];
-  for (const ci of [0,1,2,3]) delete DATA.SOL[`${cleared.w},${cleared.l},${ci},tl`];
+  for (const ci of [0,1,2,3]) { delete DATA.SOL[`${cleared.w},${cleared.l},${ci},tl`]; delete DATA.SOL[`${cleared.w},${cleared.l},${ci},pool`]; }
   for (const s of [2, 3]) {
     for (const ci of [0, 1, 2, 3, 'act']) {
       const edBase = `${cleared.w},${cleared.l},${s},${ci}`;
@@ -1782,7 +2344,7 @@ function populateWeeks() {
 document.addEventListener('DOMContentLoaded', () => {
   populateWeeks();
   updateTimer();
-  loadFromStorage();
+  loadFromStorage().then(() => render());
   // Restore font scale
   try { const fs=parseFloat(localStorage.getItem('donow_fs')); if(fs) setFontScale(fs); } catch(e){}
   render();
@@ -1801,7 +2363,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Dropdown-Menü
   const _mp = document.getElementById('menu-panel'), _mb = document.getElementById('btn-menu');
   const _closeMenu = () => { _mp.classList.remove('open'); _mb.setAttribute('aria-expanded','false'); };
-  _mb.addEventListener('click', e => { e.stopPropagation(); const o = _mp.classList.toggle('open'); _mb.setAttribute('aria-expanded', o); });
+  _mb.addEventListener('click', e => { e.stopPropagation(); const o = _mp.classList.toggle('open'); _mb.setAttribute('aria-expanded', o); if (o) updateStorageInfo(); });
   _mp.addEventListener('click', e => { if (e.target.closest('button') && e.target !== _mb) setTimeout(_closeMenu, 0); e.stopPropagation(); });
   document.addEventListener('click', _closeMenu);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') _closeMenu(); });
@@ -1886,6 +2448,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { window.print(); }, 180);
   });
   document.getElementById('btn-save').addEventListener('click', exportHTML);
+  setupPool();
   document.getElementById('btn-fit').addEventListener('click', () => {
     const on = !document.body.classList.contains('fit');
     document.body.classList.toggle('fit', on);
@@ -1932,12 +2495,14 @@ document.addEventListener('DOMContentLoaded', () => {
       reader.onload = ev => {
         const imgEl = new Image();
         imgEl.onload = () => {
-          const MAX = 800;
+          const MAX = 1200;
           let w = imgEl.width, h = imgEl.height;
-          if (w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
+          if (Math.max(w, h) > MAX) { const f = MAX / Math.max(w, h); w = Math.round(w * f); h = Math.round(h * f); }
           const canvas = document.createElement('canvas');
           canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(imgEl, 0, 0, w, h);
+          const cx = canvas.getContext('2d');
+          cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);
+          cx.drawImage(imgEl, 0, 0, w, h);
           const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
           imgPrev.src = dataUrl;
           imgPrev.style.display = 'block';
@@ -2035,6 +2600,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tag = document.activeElement?.tagName;
     if (['INPUT','TEXTAREA','SELECT'].includes(tag)) return;
     if (document.getElementById('editor-overlay').classList.contains('open')) return;
+    if (document.querySelector('.pool-ov.open')) return;
     switch(e.key) {
       case '1': ST.lesson=1; render(); break;
       case '2': ST.lesson=2; render(); break;
